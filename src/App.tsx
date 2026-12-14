@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Environment, Float, OrbitControls } from '@react-three/drei'
-import { AudioLines, Bot, Heart, MessageCircle, Mic, Pause, Play, Send, Settings2, Sparkles, Star, Volume2, WandSparkles } from 'lucide-react'
+import { AudioLines, Bot, MessageCircle, Pause, Play, Send, Settings2, Sparkles, Star, Volume2, WandSparkles } from 'lucide-react'
 
 type Mood = 'Animada' | 'Surpresa' | 'Curiosa' | 'Debochada'
 const moods: Mood[] = ['Animada', 'Surpresa', 'Curiosa', 'Debochada']
@@ -66,6 +66,15 @@ export default function App() {
   const [voice, setVoice] = useState(true)
   const [name, setName] = useState('Luna')
   const suggestions = useMemo(() => ['Dar boas-vindas', 'Reagir a presente', 'Contar uma piada'], [])
+  const speak = (text: string) => {
+    if (!voice || !('speechSynthesis' in window)) return
+    window.speechSynthesis.cancel()
+    const utterance = new SpeechSynthesisUtterance(text)
+    utterance.lang = 'pt-BR'
+    utterance.rate = 1.03
+    utterance.pitch = 1.08
+    window.speechSynthesis.speak(utterance)
+  }
   const answer = (text: string) => {
     const lower = text.toLowerCase()
     if (lower.includes('oi') || lower.includes('olá')) return 'Oiii! Seja muito bem-vindo(a)! Já chega chegando! 💜'
@@ -77,7 +86,9 @@ export default function App() {
     if (!message.trim()) return
     const text = message.trim()
     setChats((old) => [...old, { name: 'visitante', text, color: '#b9a4ff' }])
-    setReply(answer(text))
+    const nextReply = answer(text)
+    setReply(nextReply)
+    speak(nextReply)
     setMood(text.toLowerCase().includes('presente') ? 'Surpresa' : text.toLowerCase().includes('?') ? 'Curiosa' : 'Animada')
     setMessage('')
   }
@@ -87,7 +98,9 @@ export default function App() {
       'Reagir a presente': 'NÃÃÃO, que presente maravilhoso! Você arrasou demais! ✨',
       'Contar uma piada': 'Por que o computador foi ao médico? Porque estava com um vírus! 😂',
     }
-    setReply(replies[kind] || replies['Dar boas-vindas'])
+    const nextReply = replies[kind] || replies['Dar boas-vindas']
+    setReply(nextReply)
+    speak(nextReply)
     setMood(kind === 'Reagir a presente' ? 'Surpresa' : kind === 'Contar uma piada' ? 'Debochada' : 'Animada')
   }
   return (
@@ -116,7 +129,7 @@ export default function App() {
             <div className="stage-footer"><div className="emotion-label"><span>EMOÇÃO ATUAL</span><b>{mood}</b></div><div className="mood-buttons">{moods.map((item) => <button key={item} className={mood === item ? 'selected' : ''} onClick={() => setMood(item)}>{item}</button>)}</div></div>
           </section>
           <aside className="right-column">
-            <section className="response-card"><div className="card-heading"><div className="heading-icon"><Bot size={18}/></div><div><h3>Resposta da {name}</h3><p>Prévia da fala da personagem</p></div></div><div className="speech-bubble">“{reply}”</div><div className="response-controls"><button className="primary-button" onClick={() => setRunning(!running)}>{running ? <Pause size={16}/> : <Play size={16}/>} {running ? 'Pausar interação' : 'Iniciar interação'}</button><button className={voice ? 'sound-button on' : 'sound-button'} onClick={() => setVoice(!voice)} aria-label="Ativar ou desativar voz"><Volume2 size={18}/></button></div><p className="hint">{voice ? 'Voz habilitada na interface (síntese de voz será integrada).' : 'Voz desativada.'}</p></section>
+            <section className="response-card"><div className="card-heading"><div className="heading-icon"><Bot size={18}/></div><div><h3>Resposta da {name}</h3><p>Prévia da fala da personagem</p></div></div><div className="speech-bubble">“{reply}”</div><div className="response-controls"><button className="primary-button" onClick={() => { const next = !running; setRunning(next); if (next) speak(reply); else window.speechSynthesis?.cancel() }}>{running ? <Pause size={16}/> : <Play size={16}/>} {running ? 'Pausar interação' : 'Iniciar interação'}</button><button className={voice ? 'sound-button on' : 'sound-button'} onClick={() => { const next = !voice; setVoice(next); if (!next) window.speechSynthesis?.cancel() }} aria-label="Ativar ou desativar voz"><Volume2 size={18}/></button></div><p className="hint">{voice ? 'Voz do navegador ativa em português brasileiro.' : 'Voz desativada.'}</p></section>
             <section className="chat-card"><div className="card-heading"><div className="heading-icon pink"><MessageCircle size={18}/></div><div><h3>Comentários da live</h3><p>Simule mensagens para testar as respostas</p></div></div><div className="chat-list">{chats.slice(-5).map((chat, i) => <div className="chat-line" key={i}><b style={{color:chat.color}}>@{chat.name}</b><span>{chat.text}</span></div>)}</div><form className="chat-form" onSubmit={(e) => { e.preventDefault(); send() }}><input value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Escreva um comentário..." aria-label="Comentário de teste"/><button aria-label="Enviar comentário" type="submit"><Send size={17}/></button></form></section>
           </aside>
         </div>
