@@ -3,7 +3,7 @@
 Experiência criativa independente para uma apresentadora virtual 3D de lives.
 
 ## O que está implementado
-- Palco 3D com iluminação de festa, letreiro neon, pista, mesa de DJ e personagem estilizada original.
+- Quarto 3D com iluminação de quarto, letreiro neon, quarto feminino rosa com cama, cabeceira, janela, cortinas, penteadeira, espelho e decoração delicada.
 - Personagem com cabelo, rosto, roupa, acessórios e pose expressiva construídos proceduralmente em Three.js.
 - Estados de emoção: animada, surpresa, curiosa, debochada e dançando.
 - Painel de chat para simular comentários e visualizar respostas.
