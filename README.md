@@ -1,24 +1,29 @@
-# Batalha TikTok — Apresentadora Virtual
+# Batalha TikTok — Virtual Host Studio
 
-Protótipo independente de uma apresentadora virtual 3D, com interface para testar emoções e comentários.
+Experiência criativa independente para uma apresentadora virtual 3D de lives.
 
-## Rodar localmente
+## O que está implementado
+- Palco 3D com iluminação de festa, letreiro neon, pista, mesa de DJ e personagem estilizada original.
+- Personagem com cabelo, rosto, roupa, acessórios e pose expressiva construídos proceduralmente em Three.js.
+- Estados de emoção: animada, surpresa, curiosa, debochada e dançando.
+- Painel de chat para simular comentários e visualizar respostas.
+- Central de eventos para simular seguidor novo, presente e curtidas.
+- Ações rápidas, configuração de nome e campo de personalidade.
+- Síntese de voz do navegador em português brasileiro.
+- Layout responsivo para desktop e telas menores.
+
+## Executar
 ```bash
 npm install
 npm run dev
 ```
 
-## Estado atual
-- Cena 3D inicial com personagem estilizada construída com geometrias Three.js.
-- Controles de emoções.
-- Simulador local de comentários e respostas demonstrativas.
-- Leitura das respostas em voz alta usando a síntese de voz do navegador, configurada para português brasileiro.
-- Interface responsiva.
+## Limites importantes desta versão
+Esta é uma demonstração interativa local. Os comentários, seguidores, presentes e curtidas são simulados; não há conexão real com TikTok LIVE. As respostas usam regras demonstrativas, não um modelo de IA conectado. A voz usa a síntese de fala disponível no navegador e não é uma voz neural personalizada. A personagem 3D é um protótipo procedural, ainda sem rig facial completo nem sincronização labial.
 
-## Próximas etapas
-1. Substituir o avatar provisório por um modelo 3D próprio com rig facial.
-2. Integrar síntese de voz e sincronização labial.
-3. Conectar um backend seguro para IA conversacional e respostas realmente geradas por IA.
-4. Integrar eventos reais do TikTok LIVE.
-
-**Importante:** as respostas atuais são demonstrações locais. Ainda não existe conexão real com TikTok LIVE nem IA conversacional. A voz atual usa a síntese de voz do navegador; não é uma voz neural personalizada. Segredos e chaves de API devem ficar em backend, nunca no frontend.
+## Próximas integrações
+1. Criar backend para receber eventos autorizados do TikTok LIVE.
+2. Integrar IA conversacional no servidor, com personalidade configurável e limites de segurança.
+3. Integrar serviço de voz neural e sincronização labial.
+4. Trocar o avatar procedural por modelo 3D original com esqueleto, blendshapes e animações.
+5. Adicionar painel de mapeamento de presentes para ações visuais e animações.
