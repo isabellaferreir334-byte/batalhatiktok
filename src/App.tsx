@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Environment, Float, OrbitControls, Sparkles, Text } from '@react-three/drei'
-import { AudioLines, Bot, Camera, Crown, Gift, MessageCircle, Pause, Play, Radio, Send, Settings2, Sparkles as SparkleIcon, Volume2, VolumeX, WandSparkles, Zap } from 'lucide-react'
+import { AudioLines, Bot, Camera, Crown, Gift, Heart, MessageCircle, Pause, Play, Radio, Send, Settings2, Sparkles as SparkleIcon, Volume2, VolumeX, WandSparkles, Zap } from 'lucide-react'
 
 type Mood = 'Animada' | 'Surpresa' | 'Curiosa' | 'Debochada' | 'Dançando'
 type Chat = { id: number; name: string; text: string; color: string; kind?: 'gift' | 'follow' | 'comment' }
@@ -14,19 +14,19 @@ function Avatar({ mood, dancing }: { mood: Mood; dancing: boolean }) {
   return (
     <group position={[0, -1.15, 0]}>
       <Float speed={dancing ? 3.5 : 1.2} rotationIntensity={dancing ? 0.12 : 0.025} floatIntensity={dancing ? 0.22 : 0.08}>
-        {/* cabelo longo */}
-        <mesh position={[0, 2.35, -0.18]} scale={[0.76, 0.92, 0.62]}><sphereGeometry args={[1, 40, 32]} /><meshStandardMaterial color="#281b3e" roughness={0.78} /></mesh>
-        <mesh position={[-0.57, 1.42, -0.1]} scale={[0.22, 1.05, 0.28]} rotation={[0, 0, -0.08]}><capsuleGeometry args={[0.2, 1, 8, 16]} /><meshStandardMaterial color="#281b3e" /></mesh>
+        {/* cabelo longo castanho com brilho rosé */}
+        <mesh position={[0, 2.35, -0.18]} scale={[0.76, 0.92, 0.62]}><sphereGeometry args={[1, 40, 32]} /><meshStandardMaterial color="#8b4a68" roughness={0.78} /></mesh>
+        <mesh position={[-0.57, 1.42, -0.1]} scale={[0.22, 1.05, 0.28]} rotation={[0, 0, -0.08]}><capsuleGeometry args={[0.2, 1, 8, 16]} /><meshStandardMaterial color="#a45b78" /></mesh>
         <mesh position={[0.57, 1.42, -0.1]} scale={[0.22, 1.05, 0.28]} rotation={[0, 0, 0.08]}><capsuleGeometry args={[0.2, 1, 8, 16]} /><meshStandardMaterial color="#281b3e" /></mesh>
         {/* corpo e roupa */}
-        <mesh position={[0, 0.22, 0]}><cylinderGeometry args={[0.19, 0.21, 0.42, 24]} /><meshStandardMaterial color="#c98269" /></mesh>
-        <mesh position={[0, -0.32, 0]} scale={[0.65, 0.7, 0.4]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color="#a94de0" roughness={0.48} /></mesh>
-        <mesh position={[0, -0.63, 0.02]} scale={[0.58, 0.13, 0.42]}><sphereGeometry args={[1, 24, 16]} /><meshStandardMaterial color="#f2a5d8" metalness={0.18} roughness={0.4} /></mesh>
+        <mesh position={[0, 0.22, 0]}><cylinderGeometry args={[0.19, 0.21, 0.42, 24]} /><meshStandardMaterial color="#f1b99e" /></mesh>
+        <mesh position={[0, -0.32, 0]} scale={[0.65, 0.7, 0.4]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color="#f28bc4" roughness={0.48} /></mesh>
+        <mesh position={[0, -0.63, 0.02]} scale={[0.58, 0.13, 0.42]}><sphereGeometry args={[1, 24, 16]} /><meshStandardMaterial color="#ffe0f0" metalness={0.18} roughness={0.4} /></mesh>
         {/* braços */}
         {[-1, 1].map(side => <group key={side} position={[side * 0.65, -0.12, 0]} rotation={[0, 0, side * (dancing ? -0.85 : 0.12)]}>
           <mesh position={[side * 0.16, -0.3, 0]} rotation={[0, 0, side * -0.12]}><capsuleGeometry args={[0.105, 0.48, 8, 16]} /><meshStandardMaterial color="#c98269" /></mesh>
           <mesh position={[side * 0.2, -0.62, 0.02]}><sphereGeometry args={[0.12, 20, 16]} /><meshStandardMaterial color="#c98269" /></mesh>
-          <mesh position={[side * 0.16, -0.05, 0]}><torusGeometry args={[0.11, 0.035, 8, 20]} /><meshStandardMaterial color="#ffd47e" metalness={0.65} /></mesh>
+          <mesh position={[side * 0.16, -0.05, 0]}><torusGeometry args={[0.11, 0.035, 8, 20]} /><meshStandardMaterial color="#fff0b8" metalness={0.65} /></mesh>
         </group>)}
         {/* rosto */}
         <mesh position={[0, 1.38, 0.12]} scale={[0.58, 0.72, 0.51]}><sphereGeometry args={[1, 48, 40]} /><meshStandardMaterial color="#e6a58a" roughness={0.75} /></mesh>
@@ -37,12 +37,18 @@ function Avatar({ mood, dancing }: { mood: Mood; dancing: boolean }) {
           <mesh position={[0, -0.005, 0.04]} scale={[0.047, 0.064, 0.025]}><sphereGeometry args={[1, 20, 16]} /><meshStandardMaterial color="#382744" /></mesh>
           <mesh position={[-0.015, 0.02, 0.062]} scale={[0.014, 0.018, 0.01]}><sphereGeometry args={[1, 12, 12]} /><meshBasicMaterial color="white" /></mesh>
         </group>)}
-        {[-0.22, 0.22].map(x => <mesh key={x} position={[x, 1.68 + brow, 0.55]} rotation={[0, 0, x < 0 ? 0.12 : -0.12]} scale={[0.15, 0.028, 0.025]}><sphereGeometry args={[1, 20, 12]} /><meshStandardMaterial color="#51334a" /></mesh>)}
+        {[-0.22, 0.22].map(x => <mesh key={x} position={[x, 1.68 + brow, 0.55]} rotation={[0, 0, x < 0 ? 0.12 : -0.12]} scale={[0.15, 0.028, 0.025]}><sphereGeometry args={[1, 20, 12]} /><meshStandardMaterial color="#754052" /></mesh>)}
         <mesh position={[0, 1.25, 0.64]} scale={[0.065, 0.09, 0.07]}><sphereGeometry args={[1, 20, 16]} /><meshStandardMaterial color="#cf8977" /></mesh>
-        <mesh position={[0, 1.03, 0.61]} scale={[0.13, mouth, 0.025]}><sphereGeometry args={[1, 24, 16]} /><meshStandardMaterial color="#873e55" /></mesh>
-        {/* brincos e tiara */}
+        <mesh position={[0, 1.03, 0.61]} scale={[0.13, mouth, 0.025]}><sphereGeometry args={[1, 24, 16]} /><meshStandardMaterial color="#c94f83" /></mesh>
+        {/* acessórios delicados de influencer */}
         {[-0.59, 0.59].map(x => <mesh key={x} position={[x, 1.13, 0.12]}><sphereGeometry args={[0.07, 20, 16]} /><meshStandardMaterial color="#ffd47e" metalness={0.7} /></mesh>)}
         <mesh position={[0, 2.08, 0.08]} rotation={[0, 0, 0.12]}><torusGeometry args={[0.24, 0.035, 10, 32, Math.PI]} /><meshStandardMaterial color="#ffd47e" metalness={0.7} /></mesh>
+        {/* laço rosa, presilhas e colar de pérolas */}
+        <mesh position={[0.42, 2.02, 0.12]} rotation={[0, 0, -0.25]}><sphereGeometry args={[0.16, 20, 16]} /><meshStandardMaterial color="#ff8fc8" roughness={0.42} /></mesh>
+        <mesh position={[0.56, 2.04, 0.12]} rotation={[0, 0, 0.25]}><sphereGeometry args={[0.16, 20, 16]} /><meshStandardMaterial color="#ff8fc8" roughness={0.42} /></mesh>
+        <mesh position={[0.49, 2.04, 0.23]}><sphereGeometry args={[0.055, 16, 12]} /><meshStandardMaterial color="#fff0b8" metalness={0.45} /></mesh>
+        <mesh position={[0, 0.72, 0.47]} rotation={[0.25, 0, 0]}><torusGeometry args={[0.23, 0.025, 8, 32, Math.PI]} /><meshStandardMaterial color="#fff0b8" metalness={0.55} /></mesh>
+        {[-0.16, -0.08, 0, 0.08, 0.16].map(x => <mesh key={x} position={[x, 0.68 + Math.abs(x) * 0.12, 0.49]}><sphereGeometry args={[0.035, 12, 10]} /><meshStandardMaterial color="#fff8e8" /></mesh>)}
       </Float>
     </group>
   )
@@ -77,7 +83,7 @@ function BedroomScene({ mood }: { mood: Mood }) {
     {/* luminária e decoração */}
     <mesh position={[0,2.75,-1.95]}><sphereGeometry args={[0.25,24,16]}/><meshStandardMaterial color="#fff1a8" emissive="#ffe7a0" emissiveIntensity={1.2}/></mesh>
     <mesh position={[0,2.5,-1.95]}><cylinderGeometry args={[0.035,0.035,0.45,12]}/><meshStandardMaterial color="#d9a6c6"/></mesh>
-    <Text position={[0,1.95,-1.95]} fontSize={0.24} color="#b34c91" anchorX="center" anchorY="middle">PINK ROOM</Text>
+    <Text position={[0,1.95,-1.95]} fontSize={0.24} color="#b34c91" anchorX="center" anchorY="middle">PINK GIRL ROOM</Text>
     {[-3.5,3.6].map(x=><group key={x} position={[x,-0.65,-1.1]}><mesh><cylinderGeometry args={[0.28,0.34,0.55,20]}/><meshStandardMaterial color="#d6a3c4"/></mesh><mesh position={[0,0.42,0]}><sphereGeometry args={[0.38,20,16]}/><meshStandardMaterial color="#5e9a69"/></mesh></group>)}
     <Avatar mood={mood} dancing={mood === 'Dançando'} />
     <Sparkles count={35} scale={[8,5,4]} size={2} speed={0.2} color="#f4a8d4" />
@@ -150,7 +156,7 @@ export default function App() {
       ? { name: 'novo_seguidor', text: 'começou a seguir a live', color: '#8ce7c0', kind: 'follow' as const, response: 'Aêêê! Temos visita nova no meu quartinho! Seja bem-vinda! 💚', mood: 'Animada' as Mood }
       : kind === 'gift'
       ? { name: 'fã_da_luna', text: 'enviou um presente 🎁', color: '#ffd47e', kind: 'gift' as const, response: 'UM PRESENTE?! Eu amei! Muito obrigada, meu amor! 🎁✨', mood: 'Surpresa' as Mood }
-      : { name: 'curtidas', text: 'mandou uma chuva de likes 💗', color: '#ff8ccf', kind: 'comment' as const, response: 'Essa chuva de coração está deixando o palco brilhando! 💗', mood: 'Animada' as Mood }
+      : { name: 'curtidas', text: 'mandou uma chuva de likes 💗', color: '#ff8ccf', kind: 'comment' as const, response: 'Essa chuva de coração está deixando o quartinho brilhando! 💗', mood: 'Animada' as Mood }
     addChat({ name: data.name, text: data.text, color: data.color, kind: data.kind }, data.response, data.mood)
     setLastEvent(kind === 'gift' ? 'Presente simulado' : kind === 'follow' ? 'Novo seguidor simulado' : 'Curtidas simuladas')
   }
@@ -167,16 +173,16 @@ export default function App() {
     <section className="workspace">
       <header className="topbar"><div><span className="eyebrow">MEU QUARTINHO VIRTUAL</span><h1>Um cantinho cheio de personalidade, que conversa com você.</h1><p>Apresentadora 3D • Reações • Voz em português</p></div><div className="top-actions"><span className="demo-pill"><span className="live-dot"/> DEMO INTERATIVA</span><button className="icon-button" onClick={() => setTab('ajustes')} aria-label="Configurações"><Settings2 size={19}/></button></div></header>
       {tab === 'palco' && <div className="content-grid">
-        <section className="stage-card"><div className="stage-top"><div><span className="eyebrow">APRESENTADORA EM CENA</span><h2>{name}</h2><p>Apresentadora virtual • anfitriã da festa</p></div><span className="mood-pill"><span/> {mood}</span></div>
+        <section className="stage-card"><div className="stage-top"><div><span className="eyebrow">APRESENTADORA EM CENA</span><h2>{name}</h2><p>Influencer virtual • patricinha do quartinho</p></div><span className="mood-pill"><span/> {mood}</span></div>
           <div className="avatar-stage"><BedroomScene mood={mood}/><div className="avatar-caption"><span className="live-dot"/> {running ? 'INTERAÇÃO ATIVA' : 'PALCO PRONTO'}</div><div className="camera-tag"><Camera size={13}/> CÂMERA LIVRE</div></div>
           <div className="stage-footer"><div className="emotion-label"><span>EXPRESSÃO DA PERSONAGEM</span><b>{mood}</b></div><div className="mood-buttons">{moods.map(item => <button key={item} className={mood === item ? 'selected' : ''} onClick={() => setMood(item)}>{item}</button>)}</div></div>
         </section>
         <aside className="right-column">
           <section className="response-card"><div className="card-heading"><div className="heading-icon"><Bot size={18}/></div><div><h3>O que {name} está dizendo</h3><p>Resposta e voz da apresentadora</p></div></div><div className="speech-bubble">“{reply}”</div><div className="response-controls"><button className="primary-button" onClick={() => { const next = !running; setRunning(next); if (next) speak(reply); else window.speechSynthesis?.cancel() }}>{running ? <Pause size={16}/> : <Play size={16}/>} {running ? 'Pausar interação' : 'Iniciar interação'}</button><button className={voice ? 'sound-button on' : 'sound-button'} onClick={() => { setVoice(!voice); if (voice) window.speechSynthesis?.cancel() }} aria-label="Alternar voz">{voice ? <Volume2 size={18}/> : <VolumeX size={18}/>}</button></div><p className="hint">{voice ? 'Voz do navegador • Português brasileiro' : 'Voz desligada'}</p></section>
-          <section className="chat-card"><div className="card-heading"><div className="heading-icon pink"><MessageCircle size={18}/></div><div><h3>Chat da festa <span className="count">{chats.length}</span></h3><p>Envie comentários para testar as reações</p></div></div><div className="chat-list">{chats.slice(-6).map(chat => <div className="chat-line" key={chat.id}><b style={{color:chat.color}}>@{chat.name}</b><span>{chat.text}</span>{chat.kind === 'gift' && <Gift size={13}/>}</div>)}</div><form className="chat-form" onSubmit={e => { e.preventDefault(); send() }}><input value={message} onChange={e => setMessage(e.target.value)} placeholder="Escreva um comentário..." aria-label="Comentário de teste"/><button aria-label="Enviar comentário" type="submit"><Send size={17}/></button></form></section>
+          <section className="chat-card"><div className="card-heading"><div className="heading-icon pink"><MessageCircle size={18}/></div><div><h3>Chat do quartinho <span className="count">{chats.length}</span></h3><p>Envie comentários para testar as reações</p></div></div><div className="chat-list">{chats.slice(-6).map(chat => <div className="chat-line" key={chat.id}><b style={{color:chat.color}}>@{chat.name}</b><span>{chat.text}</span>{chat.kind === 'gift' && <Gift size={13}/>}</div>)}</div><form className="chat-form" onSubmit={e => { e.preventDefault(); send() }}><input value={message} onChange={e => setMessage(e.target.value)} placeholder="Escreva um comentário..." aria-label="Comentário de teste"/><button aria-label="Enviar comentário" type="submit"><Send size={17}/></button></form></section>
         </aside>
       </div>}
-      {tab === 'interacoes' && <section className="wide-card"><div className="section-heading"><div><span className="eyebrow">CENTRAL DE EVENTOS</span><h2>Faça a festa reagir.</h2><p>Teste como a apresentadora reage a cada tipo de interação.</p></div><span className="demo-pill">SIMULAÇÃO LOCAL</span></div><div className="event-grid"><button onClick={() => simulate('follow')}><Heart/><b>Seguidor novo</b><span>A apresentadora dá boas-vindas.</span></button><button onClick={() => simulate('gift')}><Gift/><b>Presente recebido</b><span>Ela agradece com surpresa.</span></button><button onClick={() => simulate('like')}><Zap/><b>Chuva de curtidas</b><span>Ela comemora a energia do chat.</span></button><button onClick={() => quick('Começar a dançar')}><AudioLines/><b>Modo dança</b><span>Ela entra no clima da música.</span></button></div><div className="event-status"><span className="live-dot"/><div><b>Último evento</b><p>{lastEvent}</p></div><span className="event-total">{counter} interações</span></div><div className="recent-reply"><span className="eyebrow">RESPOSTA ATUAL</span><p>“{reply}”</p></div></section>}
+      {tab === 'interacoes' && <section className="wide-card"><div className="section-heading"><div><span className="eyebrow">CENTRAL DE EVENTOS</span><h2>Faça o quartinho reagir.</h2><p>Teste como a apresentadora reage a cada tipo de interação.</p></div><span className="demo-pill">SIMULAÇÃO LOCAL</span></div><div className="event-grid"><button onClick={() => simulate('follow')}><Heart/><b>Seguidor novo</b><span>A apresentadora dá boas-vindas.</span></button><button onClick={() => simulate('gift')}><Gift/><b>Presente recebido</b><span>Ela agradece com surpresa.</span></button><button onClick={() => simulate('like')}><Zap/><b>Chuva de curtidas</b><span>Ela comemora a energia do chat.</span></button><button onClick={() => quick('Começar a dançar')}><AudioLines/><b>Modo dança</b><span>Ela entra no clima da música.</span></button></div><div className="event-status"><span className="live-dot"/><div><b>Último evento</b><p>{lastEvent}</p></div><span className="event-total">{counter} interações</span></div><div className="recent-reply"><span className="eyebrow">RESPOSTA ATUAL</span><p>“{reply}”</p></div></section>}
       {tab === 'ajustes' && <section className="wide-card"><div className="section-heading"><div><span className="eyebrow">IDENTIDADE DIGITAL</span><h2>Crie a personalidade dela.</h2><p>Defina como sua apresentadora se apresenta para o público.</p></div><div className="heading-icon"><WandSparkles/></div></div><div className="form-grid"><label className="field-label">NOME DA PERSONAGEM<input value={name} onChange={e => setName(e.target.value)} maxLength={24}/></label><label className="field-label">PERSONALIDADE<textarea value={personality} onChange={e => setPersonality(e.target.value)} rows={4}/></label></div><div className="settings-tip"><SparkleIcon size={18}/><p><b>Próxima evolução:</b> conectar esta personalidade a um serviço de IA no backend para gerar respostas originais em tempo real. Por enquanto, as respostas são exemplos locais.</p></div><div className="quick-actions">{suggestions.map(item => <button key={item} onClick={() => quick(item)}>{item}</button>)}</div></section>}
       <section className="bottom-grid"><div className="quick-card"><div className="card-heading"><div className="heading-icon"><AudioLines size={18}/></div><div><h3>Ações rápidas</h3><p>Dispare uma reação de teste</p></div></div><div className="quick-actions">{suggestions.map(item => <button key={item} onClick={() => quick(item)}>{item}</button>)}</div></div><div className="quick-card"><div className="card-heading"><div className="heading-icon pink"><Radio size={18}/></div><div><h3>Eventos de live</h3><p>Simule ações do público</p></div></div><div className="quick-actions"><button onClick={() => simulate('follow')}>+ Seguidor</button><button onClick={() => simulate('gift')}>+ Presente</button><button onClick={() => simulate('like')}>+ Curtidas</button></div></div></section>
       <footer>BATALHA TIKTOK <span>•</span> PROTÓTIPO CRIATIVO INDEPENDENTE <span>•</span> {personality.length} caracteres de personalidade</footer>
