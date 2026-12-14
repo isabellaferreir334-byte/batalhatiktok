@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Environment, Float, OrbitControls, Sparkles, Text } from '@react-three/drei'
-import { AudioLines, Bot, Camera, Crown, Gift, Heart, MessageCircle, Mic, MicOff, Pause, Play, Radio, Send, Settings2, Sparkles as SparkleIcon, Star, Volume2, VolumeX, WandSparkles, Zap } from 'lucide-react'
+import { AudioLines, Bot, Camera, Crown, Gift, MessageCircle, Pause, Play, Radio, Send, Settings2, Sparkles as SparkleIcon, Volume2, VolumeX, WandSparkles, Zap } from 'lucide-react'
 
 type Mood = 'Animada' | 'Surpresa' | 'Curiosa' | 'Debochada' | 'Dançando'
 type Chat = { id: number; name: string; text: string; color: string; kind?: 'gift' | 'follow' | 'comment' }
