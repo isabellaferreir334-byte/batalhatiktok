@@ -17,14 +17,18 @@ function Avatar({ mood, dancing }: { mood: Mood; dancing: boolean }) {
         {/* cabelo longo castanho com brilho rosé */}
         <mesh position={[0, 2.35, -0.18]} scale={[0.76, 0.92, 0.62]}><sphereGeometry args={[1, 40, 32]} /><meshStandardMaterial color="#8b4a68" roughness={0.78} /></mesh>
         <mesh position={[-0.57, 1.42, -0.1]} scale={[0.22, 1.05, 0.28]} rotation={[0, 0, -0.08]}><capsuleGeometry args={[0.2, 1, 8, 16]} /><meshStandardMaterial color="#a45b78" /></mesh>
-        <mesh position={[0.57, 1.42, -0.1]} scale={[0.22, 1.05, 0.28]} rotation={[0, 0, 0.08]}><capsuleGeometry args={[0.2, 1, 8, 16]} /><meshStandardMaterial color="#281b3e" /></mesh>
-        {/* corpo e roupa */}
+        <mesh position={[0.57, 1.42, -0.1]} scale={[0.22, 1.05, 0.28]} rotation={[0, 0, 0.08]}><capsuleGeometry args={[0.2, 1, 8, 16]} /><meshStandardMaterial color="#8b4a68" /></mesh>
+        {/* corpo e look patricinha */}
         <mesh position={[0, 0.22, 0]}><cylinderGeometry args={[0.19, 0.21, 0.42, 24]} /><meshStandardMaterial color="#f1b99e" /></mesh>
-        <mesh position={[0, -0.32, 0]} scale={[0.65, 0.7, 0.4]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color="#f28bc4" roughness={0.48} /></mesh>
-        <mesh position={[0, -0.63, 0.02]} scale={[0.58, 0.13, 0.42]}><sphereGeometry args={[1, 24, 16]} /><meshStandardMaterial color="#ffe0f0" metalness={0.18} roughness={0.4} /></mesh>
+        <mesh position={[0, -0.32, 0]} scale={[0.65, 0.7, 0.4]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color="#ff9fce" roughness={0.42} /></mesh>
+        <mesh position={[-0.22, -0.28, 0.31]} rotation={[0, 0, 0.12]} scale={[0.28, 0.52, 0.13]}><boxGeometry args={[1, 1, 1]} /><meshStandardMaterial color="#ffb5dc" /></mesh>
+        <mesh position={[0.22, -0.28, 0.31]} rotation={[0, 0, -0.12]} scale={[0.28, 0.52, 0.13]}><boxGeometry args={[1, 1, 1]} /><meshStandardMaterial color="#ffb5dc" /></mesh>
+        <mesh position={[0, -0.12, 0.39]} scale={[0.2, 0.32, 0.06]}><sphereGeometry args={[1, 24, 16]} /><meshStandardMaterial color="#fff7fb" /></mesh>
+        <mesh position={[0, -0.66, 0.02]} scale={[0.62, 0.18, 0.43]}><cylinderGeometry args={[0.42, 0.58, 0.38, 32]} /><meshStandardMaterial color="#fff0f7" /></mesh>
+        {[-0.12, 0.12].map(x => <mesh key={x} position={[x, -0.28, 0.445]}><sphereGeometry args={[0.035, 16, 12]} /><meshStandardMaterial color="#e8bd69" metalness={0.7} /></mesh>)}
         {/* braços */}
         {[-1, 1].map(side => <group key={side} position={[side * 0.65, -0.12, 0]} rotation={[0, 0, side * (dancing ? -0.85 : 0.12)]}>
-          <mesh position={[side * 0.16, -0.3, 0]} rotation={[0, 0, side * -0.12]}><capsuleGeometry args={[0.105, 0.48, 8, 16]} /><meshStandardMaterial color="#c98269" /></mesh>
+          <mesh position={[side * 0.16, -0.3, 0]} rotation={[0, 0, side * -0.12]}><capsuleGeometry args={[0.105, 0.48, 8, 16]} /><meshStandardMaterial color="#f1b99e" /></mesh>
           <mesh position={[side * 0.2, -0.62, 0.02]}><sphereGeometry args={[0.12, 20, 16]} /><meshStandardMaterial color="#c98269" /></mesh>
           <mesh position={[side * 0.16, -0.05, 0]}><torusGeometry args={[0.11, 0.035, 8, 20]} /><meshStandardMaterial color="#fff0b8" metalness={0.65} /></mesh>
         </group>)}
@@ -34,11 +38,12 @@ function Avatar({ mood, dancing }: { mood: Mood; dancing: boolean }) {
         {/* olhos, cílios e sobrancelhas */}
         {[-0.22, 0.22].map(x => <group key={x} position={[x, 1.48 + brow, 0.59]}>
           <mesh scale={[0.105, mood === 'Surpresa' ? 0.145 : 0.09, 0.04]}><sphereGeometry args={[1, 24, 16]} /><meshStandardMaterial color="#fffaf5" /></mesh>
-          <mesh position={[0, -0.005, 0.04]} scale={[0.047, 0.064, 0.025]}><sphereGeometry args={[1, 20, 16]} /><meshStandardMaterial color="#382744" /></mesh>
+          <mesh position={[0, -0.005, 0.04]} scale={[0.047, 0.064, 0.025]}><sphereGeometry args={[1, 20, 16]} /><meshStandardMaterial color="#68415a" /></mesh>
           <mesh position={[-0.015, 0.02, 0.062]} scale={[0.014, 0.018, 0.01]}><sphereGeometry args={[1, 12, 12]} /><meshBasicMaterial color="white" /></mesh>
         </group>)}
         {[-0.22, 0.22].map(x => <mesh key={x} position={[x, 1.68 + brow, 0.55]} rotation={[0, 0, x < 0 ? 0.12 : -0.12]} scale={[0.15, 0.028, 0.025]}><sphereGeometry args={[1, 20, 12]} /><meshStandardMaterial color="#754052" /></mesh>)}
         <mesh position={[0, 1.25, 0.64]} scale={[0.065, 0.09, 0.07]}><sphereGeometry args={[1, 20, 16]} /><meshStandardMaterial color="#cf8977" /></mesh>
+        {[-0.36, 0.36].map(x => <mesh key={x} position={[x, 1.2, 0.56]} scale={[0.13, 0.065, 0.018]}><sphereGeometry args={[1, 20, 12]} /><meshBasicMaterial color="#ef8eaa" transparent opacity={0.48} /></mesh>)}
         <mesh position={[0, 1.03, 0.61]} scale={[0.13, mouth, 0.025]}><sphereGeometry args={[1, 24, 16]} /><meshStandardMaterial color="#c94f83" /></mesh>
         {/* acessórios delicados de influencer */}
         {[-0.59, 0.59].map(x => <mesh key={x} position={[x, 1.13, 0.12]}><sphereGeometry args={[0.07, 20, 16]} /><meshStandardMaterial color="#ffd47e" metalness={0.7} /></mesh>)}
@@ -47,6 +52,10 @@ function Avatar({ mood, dancing }: { mood: Mood; dancing: boolean }) {
         <mesh position={[0.42, 2.02, 0.12]} rotation={[0, 0, -0.25]}><sphereGeometry args={[0.16, 20, 16]} /><meshStandardMaterial color="#ff8fc8" roughness={0.42} /></mesh>
         <mesh position={[0.56, 2.04, 0.12]} rotation={[0, 0, 0.25]}><sphereGeometry args={[0.16, 20, 16]} /><meshStandardMaterial color="#ff8fc8" roughness={0.42} /></mesh>
         <mesh position={[0.49, 2.04, 0.23]}><sphereGeometry args={[0.055, 16, 12]} /><meshStandardMaterial color="#fff0b8" metalness={0.45} /></mesh>
+        <group position={[0, 2.18, 0.38]}>
+          {[-0.2, 0.2].map(x => <mesh key={x} position={[x, 0, 0]}><torusGeometry args={[0.12, 0.025, 8, 24]} /><meshStandardMaterial color="#d7a94e" metalness={0.8} /></mesh>)}
+          <mesh><boxGeometry args={[0.18, 0.025, 0.025]} /><meshStandardMaterial color="#d7a94e" metalness={0.8} /></mesh>
+        </group>
         <mesh position={[0, 0.72, 0.47]} rotation={[0.25, 0, 0]}><torusGeometry args={[0.23, 0.025, 8, 32, Math.PI]} /><meshStandardMaterial color="#fff0b8" metalness={0.55} /></mesh>
         {[-0.16, -0.08, 0, 0.08, 0.16].map(x => <mesh key={x} position={[x, 0.68 + Math.abs(x) * 0.12, 0.49]}><sphereGeometry args={[0.035, 12, 10]} /><meshStandardMaterial color="#fff8e8" /></mesh>)}
       </Float>
