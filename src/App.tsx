@@ -48,24 +48,41 @@ function Avatar({ mood, dancing }: { mood: Mood; dancing: boolean }) {
   )
 }
 
-function PartyScene({ mood }: { mood: Mood }) {
-  return <Canvas camera={{ position: [0, 0.6, 6.4], fov: 36 }} dpr={[1, 1.7]}>
-    <color attach="background" args={['#130b23']} />
-    <ambientLight intensity={1.25} />
-    <spotLight position={[-4, 5, 3]} angle={0.55} penumbra={0.8} intensity={70} color="#c76bff" />
-    <spotLight position={[4, 5, 2]} angle={0.55} penumbra={0.8} intensity={55} color="#ff70bb" />
-    <pointLight position={[0, 1, 3]} intensity={18} color="#7e6bff" />
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.28, 0]}><circleGeometry args={[4.5, 64]} /><meshStandardMaterial color="#241535" metalness={0.35} roughness={0.45} /></mesh>
-    <gridHelper args={[9, 24, '#69418a', '#34214a']} position={[0, -1.26, 0]} />
-    <mesh position={[0, 2.1, -1.6]}><boxGeometry args={[3.8, 0.72, 0.12]} /><meshStandardMaterial color="#28123d" emissive="#9c3fe5" emissiveIntensity={1.4} /></mesh>
-    <Text position={[0, 2.12, -1.5]} fontSize={0.34} color="#ffd7f3" anchorX="center" anchorY="middle" outlineWidth={0.012} outlineColor="#c24fff">BAILE DA LIVE</Text>
-    <mesh position={[-2.4, -0.55, -1.2]}><boxGeometry args={[0.85, 0.65, 0.48]} /><meshStandardMaterial color="#20152f" metalness={0.5} /></mesh>
-    <mesh position={[2.4, -0.55, -1.2]}><boxGeometry args={[0.85, 0.65, 0.48]} /><meshStandardMaterial color="#20152f" metalness={0.5} /></mesh>
-    <mesh position={[0, -0.72, -1.1]}><boxGeometry args={[1.55, 0.22, 0.65]} /><meshStandardMaterial color="#171020" metalness={0.65} /></mesh>
+function BedroomScene({ mood }: { mood: Mood }) {
+  return <Canvas camera={{ position: [0, 0.55, 7.1], fov: 37 }} dpr={[1, 1.7]}>
+    <color attach="background" args={['#f8dff0']} />
+    <ambientLight intensity={1.6} />
+    <spotLight position={[-4, 5, 3]} angle={0.6} penumbra={0.8} intensity={48} color="#ff9bd4" />
+    <spotLight position={[4, 4, 2]} angle={0.6} penumbra={0.8} intensity={38} color="#c8a5ff" />
+    <pointLight position={[0, 1, 3]} intensity={12} color="#ffd7eb" />
+    {/* quarto rosa com paredes, piso e tapete */}
+    <mesh position={[0, 1, -2.15]}><boxGeometry args={[9, 5.2, 0.18]} /><meshStandardMaterial color="#f6c8e2" /></mesh>
+    <mesh rotation={[-Math.PI/2,0,0]} position={[0,-1.28,0]}><planeGeometry args={[9,7]} /><meshStandardMaterial color="#e9c5dc" roughness={0.9}/></mesh>
+    <mesh position={[0,-1.23,0.2]}><cylinderGeometry args={[2.15,2.15,0.035,64]} /><meshStandardMaterial color="#f8e8f1" /></mesh>
+    {/* janela e cortinas */}
+    <mesh position={[-2.7,1.25,-2.02]}><boxGeometry args={[1.75,2.25,0.08]}/><meshStandardMaterial color="#fff4fb" emissive="#ffe5f4" emissiveIntensity={0.4}/></mesh>
+    <mesh position={[-3.65,1.2,-1.92]}><boxGeometry args={[0.32,2.8,0.2]}/><meshStandardMaterial color="#d77ab5"/></mesh>
+    <mesh position={[-1.75,1.2,-1.92]}><boxGeometry args={[0.32,2.8,0.2]}/><meshStandardMaterial color="#d77ab5"/></mesh>
+    {/* cama com cabeceira estofada */}
+    <mesh position={[2.55,-0.45,-1.45]}><boxGeometry args={[2.7,0.42,1.65]}/><meshStandardMaterial color="#d98bb9"/></mesh>
+    <mesh position={[2.55,-0.13,-1.55]}><boxGeometry args={[2.65,0.22,1.55]}/><meshStandardMaterial color="#fff1f8"/></mesh>
+    <mesh position={[2.55,0.02,-2.15]}><boxGeometry args={[2.7,1.25,0.18]}/><meshStandardMaterial color="#e8a6ce"/></mesh>
+    <mesh position={[1.85,0.05,-1.65]}><boxGeometry args={[0.72,0.22,0.52]}/><meshStandardMaterial color="#fffafd"/></mesh>
+    <mesh position={[3.2,0.05,-1.65]}><boxGeometry args={[0.72,0.22,0.52]}/><meshStandardMaterial color="#fffafd"/></mesh>
+    {/* penteadeira e espelho */}
+    <mesh position={[-2.55,-0.55,-1.4]}><boxGeometry args={[1.65,0.18,0.72]}/><meshStandardMaterial color="#fff0f8"/></mesh>
+    <mesh position={[-2.55,-0.9,-1.4]}><boxGeometry args={[0.12,0.72,0.55]}/><meshStandardMaterial color="#d58ab7"/></mesh>
+    <mesh position={[-2.55,0.35,-1.78]}><boxGeometry args={[1.05,1.15,0.08]}/><meshStandardMaterial color="#f9e8f2" metalness={0.45} roughness={0.25}/></mesh>
+    <mesh position={[-2.55,0.35,-1.7]}><boxGeometry args={[0.84,0.94,0.04]}/><meshStandardMaterial color="#d9c4e8" emissive="#f3d8ed" emissiveIntensity={0.5}/></mesh>
+    {/* luminária e decoração */}
+    <mesh position={[0,2.75,-1.95]}><sphereGeometry args={[0.25,24,16]}/><meshStandardMaterial color="#fff1a8" emissive="#ffe7a0" emissiveIntensity={1.2}/></mesh>
+    <mesh position={[0,2.5,-1.95]}><cylinderGeometry args={[0.035,0.035,0.45,12]}/><meshStandardMaterial color="#d9a6c6"/></mesh>
+    <Text position={[0,1.95,-1.95]} fontSize={0.24} color="#b34c91" anchorX="center" anchorY="middle">PINK ROOM</Text>
+    {[-3.5,3.6].map(x=><group key={x} position={[x,-0.65,-1.1]}><mesh><cylinderGeometry args={[0.28,0.34,0.55,20]}/><meshStandardMaterial color="#d6a3c4"/></mesh><mesh position={[0,0.42,0]}><sphereGeometry args={[0.38,20,16]}/><meshStandardMaterial color="#5e9a69"/></mesh></group>)}
     <Avatar mood={mood} dancing={mood === 'Dançando'} />
-    <Sparkles count={55} scale={[8, 5, 4]} size={2.5} speed={0.35} color="#e5a5ff" />
-    <Environment preset="night" />
-    <OrbitControls enablePan={false} minDistance={5.5} maxDistance={8} minPolarAngle={1.15} maxPolarAngle={1.8} />
+    <Sparkles count={35} scale={[8,5,4]} size={2} speed={0.2} color="#f4a8d4" />
+    <Environment preset="apartment" />
+    <OrbitControls enablePan={false} minDistance={6} maxDistance={8.5} minPolarAngle={1.15} maxPolarAngle={1.8} />
   </Canvas>
 }
 
@@ -80,7 +97,7 @@ export default function App() {
   const [running, setRunning] = useState(false)
   const [message, setMessage] = useState('')
   const [chats, setChats] = useState(starterChats)
-  const [reply, setReply] = useState('Oiii, minha gente! 💜 Chega mais, que hoje a festa é nossa!')
+  const [reply, setReply] = useState('Oiii, gente! 💗 Entrem, fiquem à vontade no meu quartinho!')
   const [voice, setVoice] = useState(true)
   const [name, setName] = useState('Luna')
   const [personality, setPersonality] = useState('Engraçada, espontânea, carinhosa e um pouquinho debochada.')
@@ -97,12 +114,12 @@ export default function App() {
   }
   const makeAnswer = (text: string) => {
     const t = text.toLowerCase()
-    if (t.includes('oi') || t.includes('olá') || t.includes('cheguei')) return 'Oiiii! Seja muito bem-vindo à nossa festa! Já pega seu lugar na pista! 💜'
+    if (t.includes('oi') || t.includes('olá') || t.includes('cheguei')) return 'Oiiii! Seja muito bem-vindo ao meu cantinho! Fica à vontade! 💗'
     if (t.includes('presente') || t.includes('gift')) return 'Aaaaaah, eu vi esse presentão! Muito obrigada pelo carinho, você é incrível! ✨'
-    if (t.includes('dança') || t.includes('danca') || t.includes('música') || t.includes('musica')) return 'Falou em música? Aumenta o som, DJ! Quero ver todo mundo dançando! 🎶'
+    if (t.includes('dança') || t.includes('danca') || t.includes('música') || t.includes('musica')) return 'Falou em música? Já vou colocar esse assunto na nossa conversa! 🎶'
     if (t.includes('linda') || t.includes('bonita')) return 'Assim eu fico toda sem graça! Obrigada pelo carinho, viu? 💖'
     if (t.includes('?')) return 'Olha só, pergunta interessante! Vou pensar com meu jeitinho e já te respondo! 😄'
-    return 'Eita, eu li seu comentário! Continua falando comigo que essa festa está só começando! ✨'
+    return 'Eita, eu li seu comentário! Continua conversando comigo, quero ler tudo! ✨'
   }
   const addChat = (chat: Omit<Chat, 'id'>, response?: string, nextMood: Mood = 'Animada') => {
     setChats(old => [...old, { ...chat, id: Date.now() }].slice(-30))
@@ -119,7 +136,7 @@ export default function App() {
   }
   const quick = (kind: string) => {
     const replies: Record<string, string> = {
-      'Dar boas-vindas': 'Oiiii, família! Chega mais, pega sua bebida imaginária e vem curtir comigo! 💜',
+      'Dar boas-vindas': 'Oiiii! Chega mais, fica confortável e vamos conversar! 💗',
       'Reagir a presente': 'NÃÃÃO, que presente maravilhoso! Você acabou de deixar minha noite mais brilhante! ✨',
       'Contar uma piada': 'Por que o DJ terminou o namoro? Porque a relação não tinha sintonia! 😂',
       'Começar a dançar': 'DJ, solta o grave! Agora é hora do passinho! 💃',
@@ -130,7 +147,7 @@ export default function App() {
   }
   const simulate = (kind: 'follow' | 'gift' | 'like') => {
     const data = kind === 'follow'
-      ? { name: 'novo_seguidor', text: 'começou a seguir a live', color: '#8ce7c0', kind: 'follow' as const, response: 'Aêêê! Temos pessoa nova na festa! Seja muito bem-vinda! 💚', mood: 'Animada' as Mood }
+      ? { name: 'novo_seguidor', text: 'começou a seguir a live', color: '#8ce7c0', kind: 'follow' as const, response: 'Aêêê! Temos visita nova no meu quartinho! Seja bem-vinda! 💚', mood: 'Animada' as Mood }
       : kind === 'gift'
       ? { name: 'fã_da_luna', text: 'enviou um presente 🎁', color: '#ffd47e', kind: 'gift' as const, response: 'UM PRESENTE?! Eu amei! Muito obrigada, meu amor! 🎁✨', mood: 'Surpresa' as Mood }
       : { name: 'curtidas', text: 'mandou uma chuva de likes 💗', color: '#ff8ccf', kind: 'comment' as const, response: 'Essa chuva de coração está deixando o palco brilhando! 💗', mood: 'Animada' as Mood }
@@ -141,17 +158,17 @@ export default function App() {
     <aside className="sidebar">
       <div className="brand"><div className="brand-icon"><WandSparkles size={21}/></div><div><b>BATALHA TIKTOK</b><small>VIRTUAL HOST STUDIO</small></div></div>
       <div className="side-label">ESTÚDIO CRIATIVO</div>
-      <button className={tab === 'palco' ? 'nav active' : 'nav'} onClick={() => setTab('palco')}><SparkleIcon size={17}/> Palco 3D</button>
+      <button className={tab === 'palco' ? 'nav active' : 'nav'} onClick={() => setTab('palco')}><SparkleIcon size={17}/> Quarto 3D</button>
       <button className={tab === 'interacoes' ? 'nav active' : 'nav'} onClick={() => setTab('interacoes')}><MessageCircle size={17}/> Interações</button>
       <button className={tab === 'ajustes' ? 'nav active' : 'nav'} onClick={() => setTab('ajustes')}><Settings2 size={17}/> Personalidade</button>
       <div className="sidebar-note"><div className="note-icon"><Crown size={16}/></div><b>Sua live, suas regras</b><p>Uma apresentadora virtual feita para transformar comentários em momentos divertidos.</p></div>
       <div className="sidebar-bottom"><span className="online-dot"/> MODO DE DEMONSTRAÇÃO <small>v0.2 creative build</small></div>
     </aside>
     <section className="workspace">
-      <header className="topbar"><div><span className="eyebrow">SEU PALCO VIRTUAL</span><h1>Uma festa que conversa com você.</h1><p>Apresentadora 3D • Reações • Voz em português</p></div><div className="top-actions"><span className="demo-pill"><span className="live-dot"/> DEMO INTERATIVA</span><button className="icon-button" onClick={() => setTab('ajustes')} aria-label="Configurações"><Settings2 size={19}/></button></div></header>
+      <header className="topbar"><div><span className="eyebrow">MEU QUARTINHO VIRTUAL</span><h1>Um cantinho cheio de personalidade, que conversa com você.</h1><p>Apresentadora 3D • Reações • Voz em português</p></div><div className="top-actions"><span className="demo-pill"><span className="live-dot"/> DEMO INTERATIVA</span><button className="icon-button" onClick={() => setTab('ajustes')} aria-label="Configurações"><Settings2 size={19}/></button></div></header>
       {tab === 'palco' && <div className="content-grid">
-        <section className="stage-card"><div className="stage-top"><div><span className="eyebrow">PERSONAGEM EM CENA</span><h2>{name}</h2><p>Apresentadora virtual • anfitriã da festa</p></div><span className="mood-pill"><span/> {mood}</span></div>
-          <div className="avatar-stage"><PartyScene mood={mood}/><div className="avatar-caption"><span className="live-dot"/> {running ? 'INTERAÇÃO ATIVA' : 'PALCO PRONTO'}</div><div className="camera-tag"><Camera size={13}/> CÂMERA LIVRE</div></div>
+        <section className="stage-card"><div className="stage-top"><div><span className="eyebrow">APRESENTADORA EM CENA</span><h2>{name}</h2><p>Apresentadora virtual • anfitriã da festa</p></div><span className="mood-pill"><span/> {mood}</span></div>
+          <div className="avatar-stage"><BedroomScene mood={mood}/><div className="avatar-caption"><span className="live-dot"/> {running ? 'INTERAÇÃO ATIVA' : 'PALCO PRONTO'}</div><div className="camera-tag"><Camera size={13}/> CÂMERA LIVRE</div></div>
           <div className="stage-footer"><div className="emotion-label"><span>EXPRESSÃO DA PERSONAGEM</span><b>{mood}</b></div><div className="mood-buttons">{moods.map(item => <button key={item} className={mood === item ? 'selected' : ''} onClick={() => setMood(item)}>{item}</button>)}</div></div>
         </section>
         <aside className="right-column">
